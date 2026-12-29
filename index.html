@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AulaViva — Exámenes en Tiempo Real con Código QR</title>
+  <meta name="description" content="Aplicativo web estilo Kahoot para tomar exámenes en tiempo real con tus estudiantes escaneando un código QR desde su celular, sin registro.">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Cpath d='M18 44L32 18l14 26H18z' fill='%23F59E0B'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Topbar (dynamically updated or hidden in fullscreen presenter / student exam views) -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-inner">
+        <a href="./" id="brand-home-link" class="brand" aria-label="Inicio AulaViva">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 19L12 4L20 19H4Z" fill="#F59E0B"/>
+              <circle cx="12" cy="15.2" r="2.6" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="brand-name">AulaViva</span>
+        </a>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </div>
+    </header>
+
+    <!-- Main dynamic viewport -->
+    <main id="view-root" class="view-root" role="main">
+      <!-- Rendered dynamically by js/app.js -->
+    </main>
+  </div>
+
+  <!-- Toast notifications container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal overlay container -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Vendored libraries (self-hosted for zero CDN dependency) -->
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/vendor/mqtt.min.js"></script>
+  <!-- Application modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
